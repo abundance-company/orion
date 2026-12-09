@@ -2,6 +2,11 @@
   <img src="assets/orion-banner.png" alt="Orion stereo hand tracking" width="100%" />
 </p>
 
+<p align="center">
+  <a href="https://orion.abundance.company">Article</a> ·
+  <a href="https://huggingface.co/abundancerobots/orion">Hugging Face</a>
+</p>
+
 # Orion
 
 Orion tracks both of the wearer's hands in 3D from a head-worn stereo camera. You give it the left and right video and the camera calibration. It gives you 21 joints per hand, in metres, on every frame.
