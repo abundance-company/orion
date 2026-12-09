@@ -1,0 +1,55 @@
+Orion: notices and attributions
+
+Copyright (c) 2026 Abundant Intelligence Inc.
+
+Code is licensed under the Apache License 2.0 (LICENSE).
+Model weights are licensed under CC BY-NC-SA 4.0 (WEIGHTS_LICENSE).
+
+
+1. Code
+
+- The detector (orion/models/rtmdet.py) and the joint model's backbone and
+  heads (orion/models/rtmpose3d.py, orion/models/stereo_ftl.py) are our own
+  PyTorch implementations of designs from OpenMMLab's mmdetection (RTMDet)
+  and mmpose (RTMPose, CSPNeXt, SimCC). Both projects are Apache License 2.0.
+- The stereo feature transform layer and the temporal ConvRNN are our own
+  implementations of ideas from UmeTrack (Han et al., SIGGRAPH Asia 2022).
+  No UmeTrack code is included.
+- Smoothing uses the One-Euro filter (Casiez et al., CHI 2012).
+- The handedness overlap guard is adapted from StableHand (MIT License).
+
+
+2. What the weights were trained on
+
+Detectors (orion_s_det_rtmdet_s, orion_tiny_det_rtmdet_tiny)
+
+- Started from OpenMMLab's COCO-pretrained RTMDet weights.
+- Trained on 257,396 pictures: Abundance's own head-worn stereo recordings
+  from work sites, plus pictures from NVIDIA PhysicalAI-Human-1M-100K
+  (CC BY 4.0), RoboMoCap (BitRobot, CC BY 4.0) and EgoTouch (no licence
+  stated by its authors).
+- The hand boxes and tags on those pictures were written by a large
+  vision-language model. 4,341 of the gloved pictures are real pictures with
+  gloves added by an image model.
+
+Joint model (orion_32m_stereo_ftl)
+
+- Distilled from a larger teacher model that is not distributed here. The
+  teacher is a fine-tune of Meta's SAM 3D Body (SAM License).
+- Motion-capture datasets used to train the teacher and the joint model:
+  HOT3D (Meta; hand annotations CC BY-NC-SA 4.0), OakInk2, FreiHAND (research
+  use only), DexYCB (CC BY-NC 4.0), InterHand2.6M (CC BY-NC 4.0) and UmeTrack
+  (CC BY-NC 4.0). Several of these give hand poses in the MANO format (MANO
+  is under a non-commercial research licence).
+- Abundance's own stereo recordings, labelled by the teacher. The teacher
+  was itself trained on labels for our footage that came from other hand
+  models' predictions: FAH (weights for research and non-commercial use),
+  WiLoR (CC BY-NC-ND 4.0) and OpenMMLab's RTMPose.
+
+
+3. Used for evaluation only
+
+- AssemblyHands (Ohkawa et al., CVPR 2023).
+- RoboMoCap's motion-capture sessions. The joint model was not trained on
+  RoboMoCap; the detectors were trained on RoboMoCap pictures, as listed
+  above.

@@ -1,0 +1,25 @@
+Orion model weights licence
+
+The model weight files in this repository,
+
+    orion_32m_stereo_ftl.safetensors
+    orion_s_det_rtmdet_s.safetensors
+    orion_tiny_det_rtmdet_tiny.safetensors
+
+are Copyright (c) 2026 Abundant Intelligence Inc. and are licensed under the
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+License (CC BY-NC-SA 4.0).
+
+Full licence text:
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+In short: you may copy, share and adapt the weights for non-commercial
+purposes, with credit to Abundant Intelligence Inc. Anything you build from
+them and share must carry this same licence. This summary is not the licence;
+the text at the link above is.
+
+The code in this repository is licensed separately, under the Apache License
+2.0 (see LICENSE).
+
+The weights are non-commercial because they were trained with datasets and
+models whose own terms limit use. NOTICE lists them.
